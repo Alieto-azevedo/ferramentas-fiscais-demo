@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+html, body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    overflow: auto;
+}
+
+/* ===== CONTAINER ===== */
+
+.tabela-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* ===== TABELA ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+th {
+    background: #0f172a;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    padding: 6px;
+    font-size: 12px;
+}
+
+th:hover {
+    background: #1e293b;
+}
+
+td {
+    padding: 6px;
+    font-size: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+    background: #f1f5f9 !important;
+}
+
+/* Linhas */
+.linha-ok {
+    background: #f6fef9;
+    border-left: 3px solid #22c55e;
+}
+
+.linha-erro {
+    background: #fff7f7;
+    border-left: 3px solid #ef4444;
+}
+
+/* ===== FILTROS ===== */
+
+.filtros-barra {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+    margin-bottom: 12px;
+}
+
+/* 🔥 GRUPOS VISUAIS */
+.busca-wrapper,
+.periodo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    background: #f8fafc;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+/* 🔥 SELECT PADRONIZADO */
+.filtros-barra select {
+    height: 28px;
+    padding: 0 8px;
+
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+
+    background: #ffffff;
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.filtros-barra select:hover {
+    border-color: #94a3b8;
+}
+
+.filtros-barra select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px #2563eb22;
+}
+
+/* 🔥 INPUT BUSCA */
+#buscaUnificada {
+    height: 26px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    min-width: 140px;
+}
+
+/* 🔥 INPUT DATA */
+.periodo-wrapper input {
+    height: 26px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+}
+
+/* ===== BOTÕES ===== */
+
+#btnExportar {
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+#btnExportar:hover {
+    background: #15803d;
+}
+
+#btnAtualizarBase {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#btnAtualizarBase:hover {
+    background: #1d4ed8;
+}
+
+/* ===== TABELA AJUSTE ===== */
+
+#tabela {
+    width: 100%;
+    table-layout: auto;
+}
+
+/* ===== TÍTULO ===== */
+
+h2 {
+    max-width: 1200px !important;
+    margin: 20px auto 10px auto;
+    padding: 0 16px;
+
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 600;
+    text-align: left;
+
+    font-size: 20px;
+    color: #0f172a;
+
+    letter-spacing: 0.3px;
+}
+
+.tabela-canceladas {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12px;
+}
+
+/* cabeçalho */
+.tabela-canceladas th {
+    background: #1e293b;
+    color: white;
+    font-weight: 600;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+/* células */
+.tabela-canceladas td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+    text-align: left;
+}
+
+/* hover */
+.tabela-canceladas tbody tr:hover {
+    background: #f1f5f9;
+}

@@ -1,0 +1,513 @@
+.diagnostico-body {
+    width: 100vw;
+    height: 100vh;
+    background: #f8fafc;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* ================= GRID (SÓ DO DIAGNÓSTICO) ================= */
+
+.diagnostico-body .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 20px;
+}
+
+/* ================= CARD NOVO PADRÃO ================= */
+
+.diagnostico-body .diag-card {
+    background: #1e293b;
+    padding: 14px 16px;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    /* 🔥 resolve contraste na raiz */
+    color: #f8fafc !important;
+}
+
+/* label */
+.diagnostico-body .diag-card span {
+    color: #94a3b8 !important;
+    font-size: 11px;
+}
+
+/* valor principal */
+.diagnostico-body .diag-card strong {
+    font-size: 18px;
+    color: #ffffff !important;
+}
+
+/* ================= TABELA ================= */
+
+.diagnostico-body table {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.diagnostico-body th {
+    background: #3b82f6;
+    color: white;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.diagnostico-body td {
+    padding: 6px;
+    font-size: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* ================= BOTÕES ================= */
+
+.diagnostico-body .btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+}
+
+.diagnostico-body .btn:hover {
+    background: #1e293b;
+}
+
+.diagnostico-body .btn.danger {
+    background: #dc2626;
+}
+
+/* ================= GRÁFICOS ================= */
+
+.chart-box {
+    max-width: 320px;
+    height: 220px;
+    margin: 0 auto 20px auto;
+}
+.top-card {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: white;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    font-size: 13px;
+}
+
+.top-card strong {
+    font-size: 14px;
+}
+.insights-box {
+    background: white;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.insight {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* estados */
+
+.insight.ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.insight.warning {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.insight.alerta {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.chart-box {
+    max-height: 420px; /* 🔥 altura visível */
+    overflow-y: auto;  /* 🔥 scroll vertical */
+    padding-right: 8px;
+}
+
+.chart-box canvas {
+    width: 100% !important;
+}
+.chart-header {
+    cursor: pointer;
+    background: #e2e8f0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.chart-header:hover {
+    background: #cbd5f5;
+}
+
+.chart-content.hidden {
+    display: none;
+}
+.chart-box {
+    width: 100%;
+    min-height: 300px; /* 🔥 garante espaço mínimo */
+}
+/* ================= DASHBOARD CARDS ================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.card span {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.card strong {
+    font-size: 18px;
+    margin-top: 4px;
+    color: #0f172a;
+}
+
+/* ================= VARIAÇÕES ================= */
+
+.card.highlight {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+}
+
+.card.highlight span,
+.card.highlight strong {
+    color: white;
+}
+
+.card.success {
+    border-left: 4px solid #22c55e;
+}
+
+.card.warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.card.danger {
+    border-left: 4px solid #ef4444;
+}
+
+.card.muted {
+    opacity: 0.7;
+}
+
+.card.destaque {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+}
+
+.card.destaque span,
+.card.destaque strong {
+    color: white;
+}
+.dashboard {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* ================= LAYOUT PRINCIPAL ================= */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 20px;
+}
+
+.chart-card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* ================= GRÁFICOS ================= */
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 260px !important;
+}
+
+/* ================= BASE (TABELA + AÇÕES) ================= */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 20px;
+}
+
+.table-area {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.actions-area {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* BOTÕES MAIS BONITOS */
+
+.actions-area .btn {
+    width: 100%;
+    font-weight: 600;
+}
+
+/* ================= RESPONSIVO ================= */
+
+@media (max-width: 700px) {
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ================= KPI GRID PREMIUM ================= */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 20px;
+}
+
+/* card grande (principal) */
+.card.big {
+    grid-column: span 2;
+    padding: 16px;
+}
+
+/* ================= MICROINTERAÇÕES ================= */
+
+.card {
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.card:hover {
+    transform: translateY(-3px) scale(1.01);
+}
+
+/* ================= TREND ================= */
+
+.trend {
+    font-size: 11px;
+    margin-top: 4px;
+    opacity: 0.9;
+}
+
+.trend.up {
+    color: #22c55e;
+}
+
+.trend.down {
+    color: #ef4444;
+}
+
+/* ================= CHART PREMIUM ================= */
+
+.chart-card {
+    transition: all 0.2s ease;
+}
+
+.chart-card:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ================= BOTÕES MAIS PROFISSIONAIS ================= */
+
+.actions-area .btn {
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.actions-area .btn:hover {
+    transform: translateY(-1px);
+}
+
+/* ================= RESPONSIVO MELHOR ================= */
+
+@media (max-width: 700px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card.big {
+        grid-column: span 2;
+    }
+}
+
+.card {
+    cursor: pointer;
+}
+
+.card.active-drill {
+    outline: 2px solid #3b82f6;
+    transform: scale(1.02);
+}
+/* ================= EVITA LAYOUT JUMP ================= */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+
+    align-items: start; /* 🔥 impede reflow vertical estranho */
+}
+
+/* trava altura mínima dos gráficos */
+.chart-card {
+    min-height: 320px;
+}
+
+/* evita canvas “estourar” layout */
+.chart-content {
+    height: 320px;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+/* estado fechado não ocupa espaço */
+.chart-content.hidden {
+    display: none;
+}
+
+/* canvas sempre controlado */
+.chart-content canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+/* ================= TOOLBAR MODERNA ================= */
+
+.diag-toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 10px auto 20px auto;
+    padding: 10px 12px;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* busca */
+.diag-search input {
+    width: 260px;
+    padding: 10px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.diag-search input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* select */
+.diag-select select {
+    padding: 10px 12px;
+
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+
+    background: white;
+    cursor: pointer;
+}
+
+/* reset button premium */
+.btn-reset {
+    padding: 10px 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #ef4444;
+    color: white;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-reset:hover {
+    background: #dc2626;
+}

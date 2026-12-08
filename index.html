@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages/conferencia-extras.css">
+<link rel="stylesheet" href="css/pages/guia.css">
+<title>Automação Fiscal</title>
+</head>
+
+<body>
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <img src="logo.png" class="logo">
+		<div class="btn-diagnostico" id="btnDiagnostico" title="Diagnóstico da base">⚙️</div>
+
+        <button class="menu-btn active" title="Consultas CNPJ e Chaves de Acesso" data-target="consultas">🔎 Consultas</button>
+        <button class="menu-btn" title="Histórico de Consultas" data-target="historico">🕘 Histórico</button>
+        <button class="menu-btn" title="Guia de lançamentos de NFe" data-target="guia">📄 Guia Lançamentos</button>
+        <button class="menu-btn" title="Calculadora de Retenções" data-target="retencoes">💰 Retenções</button>
+        <button class="menu-btn" title="Programas e Suporte do ERP"data-target="erp">🖥️ ERP</button>
+        <button class="menu-btn" title="Rotinas de Conferência NFSE" data-target="conferencia">📊 Conferência NFSE</button>
+		<button class="menu-btn" title="Integração Zeev" data-target="zeev">📥 Zeev</button>
+
+
+        <div class="footer">Automação fiscal • uso interno • Vrs 4.5.1</div>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div class="content">
+
+        <!-- CONSULTAS -->
+        <div id="consultas" class="content-section active">
+
+            <div class="conferencia-card">
+                <h4>Chave ou CNPJ</h4>
+
+                <input 
+                    type="text" 
+                    id="docInput" 
+                    class="input-destaque" 
+                    placeholder="Cole a chave ou CNPJ"
+                >
+
+                <div id="docMsg" class="resultado" style="margin-top:8px;"></div>
+            </div>
+
+            <div class="conferencia-card">
+                <h4>Ações</h4>
+
+                <div class="conferencia-actions">
+
+    <div id="acaoSefaz" style="display:none;">
+        <button class="btn btn-primario" id="btnSefaz">
+            Consultar NF-e (SEFAZ)
+        </button>
+    </div>
+
+    <div id="acaoFornecedor" style="display:none;">
+        <button class="btn btn-secundario" id="btnConsultarFornecedor">
+            Consultar fornecedor
+        </button>
+    </div>
+
+</div>
+            </div>
+
+            <div class="conferencia-card">
+                <h4>Informações da Chave</h4>
+                <div id="infoChave" class="info-chave"></div>
+            </div>
+
+        </div>
+
+        <!-- HISTÓRICO -->
+        <div id="historico" class="content-section">
+            <h3>Histórico de Consultas</h3>
+            <button class="btn btn-danger" id="btnLimparHistorico">Limpar histórico</button>
+            <div id="listaHistorico"></div>
+        </div>
+
+        <!-- GUIA -->
+        <div id="guia" class="content-section">
+
+            <div class="guia-wrapper">
+
+                <div class="guia-grid">
+
+                    <div class="guia-card" id="btnTriangulacao" role="button" tabindex="0">
+                        <h4>Triangulação</h4>
+                        <span>Operações entre empresas</span>
+                    </div>
+
+                    <div class="guia-card" id="btnBonificacao" role="button" tabindex="0">
+                        <h4>Bonificação</h4>
+                        <span>Entrada sem custo</span>
+                    </div>
+
+                    <div class="guia-card" id="btnCompraRevenda" role="button" tabindex="0">
+                        <h4>Compra Revenda</h4>
+                        <span>Fluxo padrão de mercadoria</span>
+                    </div>
+
+                    <div class="guia-card" id="btnImobilizado" role="button" tabindex="0">
+                        <h4>Imobilizado</h4>
+                        <span>Bens de uso da empresa</span>
+                    </div>
+
+                    <div class="guia-card" id="btnConsignacao" role="button" tabindex="0">
+                        <h4>Consignação</h4>
+                        <span>Venda sem transferência imediata</span>
+                    </div>
+
+                    <div class="guia-card" id="btnCompraEntregaFutura" role="button" tabindex="0">
+                        <h4>Entrega Futura</h4>
+                        <span>Compra com entrega posterior</span>
+                    </div>
+
+                </div>
+
+                <div id="guiaConteudo" class="guia"></div>
+
+            </div>
+        </div>
+
+        <!-- RETENÇÕES -->
+        <div id="retencoes" class="content-section">
+            <h3>Calculadora de Retenções</h3>
+            <input type="text" id="valorInput" class="input-destaque" placeholder="Valor da Nota (R$)">
+
+            <div class="checks-grid">
+                <label><input type="checkbox" class="imposto-check" data-imposto="IRRF" checked> IR</label>
+                <label><input type="checkbox" class="imposto-check" data-imposto="CSLL" checked> CSLL</label>
+                <label><input type="checkbox" class="imposto-check" data-imposto="PIS" checked> PIS</label>
+                <label><input type="checkbox" class="imposto-check" data-imposto="COFINS" checked> COFINS</label>
+                <label><input type="checkbox" class="imposto-check" data-imposto="INSS"> INSS</label>
+            </div>
+
+            <div class="iss-field">
+                <label>Alíquota ISS (%)</label><br>
+                <input type="text" id="issAliquota" class="input-destaque" placeholder="Ex: 2,5">
+            </div>
+
+            <div id="resultadoRetencoes" class="retencoes"></div>
+        </div>
+
+        <!-- ERP -->
+        <div id="erp" class="content-section">
+            <h3>ERP</h3>
+            <div class="botoes-grid">
+                <button class="btn" id="btnProgramas">Programas úteis</button>
+				<button class="btn" id="btnSuporte">💬 Suporte</button>
+            </div>
+            <div id="erpConteudo"></div>
+			
+        </div>
+
+        <!-- CONFERÊNCIA -->
+        <div id="conferencia" class="content-section">
+
+            <div class="conferencia-card">
+                <h4>Conferência Retenção</h4>
+                <div class="conferencia-actions">
+                    <button class="btn btn-primario" id="btnUploadCSV" title="Importar relatório para conferência">CSV 535LF</button>
+                    <button class="btn btn-primario" id="btnUploadCSVBase" title="Importar bases de notas" >Importar Base</button>
+                </div>
+
+                <input type="file" id="inputCSV" accept=".csv" style="display:none;">
+                <input type="file" id="inputCSVBase" accept=".csv" multiple style="display:none;">
+            </div>
+
+            <div class="conferencia-card">
+                <h4>Consulta de Fornecedor</h4>
+                <div class="conferencia-actions">
+                    <button class="btn btn-secundario" id="btnAbrirConsultaFornecedor" title="Consultar notas de fornecedores">
+                        Consultar fornecedor
+                    </button>
+                </div>
+            </div>
+
+            <div class="conferencia-card">
+                <h4>Conferência NFSe Canceladas</h4>
+                <div class="conferencia-actions">
+                    <button class="btn btn-alerta" id="btnAbrirConferenciaCanceladas" title="Subir relatório de notas canceladas">
+                        Conferir canceladas
+                    </button>
+                </div>
+            </div>
+
+        </div>
+		
+		<!-- ZEEV -->
+		<div id="zeev" class="content-section">
+
+    <div class="conferencia-card">
+        <h4>Integração Zeev</h4>
+
+        <div class="conferencia-actions">
+            <button class="btn btn-primario" id="btnCapturarZeev">
+                Capturar tarefas
+            </button>
+
+            <button class="btn btn-secundario" id="btnExportarZeev">
+                Exportar Excel
+            </button>
+        </div>
+    </div>
+
+    <div class="conferencia-card">
+        <h4>Resultados</h4>
+
+        <div id="zeevStatus" class="resultado" style="margin-bottom:10px;">
+            Nenhuma captura realizada.
+        </div>
+
+        <div id="zeevTabela"></div>
+    </div>
+
+</div>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script type="module" src="js/core/init.js"></script>
+<script type="module" src="/js/conferencia.js"></script>
+<script src="js/menu.js"></script>
+<script type="module" src="js/consultas.js"></script>
+<script src="js/calculadora.js"></script>
+<script src="js/guia.js"></script>
+<script src="js/erp.js"></script>
+<script src="js/historico.js"></script>
+<script src="js/libs/xlsx.full.min.js"></script>
+<script src="js/zeev.js"></script>
+
+
+<div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+        <div class="spinner"></div>
+        <p id="loadingTexto">Processando...</p>
+    </div>
+</div>
+
+</body>
+</html>

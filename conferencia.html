@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Conferência NFSe</title>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages/conferencia.css">
+<link rel="stylesheet" href="css/pages/conferencia-extras.css">
+
+<script src="js/libs/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<h2>Conferência de Notas - NFSe</h2>
+
+<div id="resumo"></div>
+
+<!-- 🔥 WRAPPER PARA ALINHAMENTO COM TABELA -->
+<div class="tabela-container">
+
+    <div class="filtros-barra">
+
+        <!-- FILTROS PRINCIPAIS -->
+        <select id="filtroRetencao">
+            <option value="todas">Todas</option>
+            <option value="com">Com retenção</option>
+            <option value="sem">Sem retenção</option>
+        </select>
+
+        <select id="filtroHistorico">
+            <option value="todos">Histórico</option>
+            <option value="RETÉM">Retém</option>
+            <option value="NÃO RETÉM">Não retém</option>
+            <option value="VARIÁVEL">Variável</option>
+            <option value="ERRO">Erro</option>
+            <option value="NOVO">Novo</option>
+        </select>
+
+        <!-- BUSCA -->
+        <div class="busca-wrapper">
+            <select id="tipoBusca">
+                <option value="fornecedor">Fornecedor</option>
+                <option value="cnpj">CNPJ</option>
+                <option value="nota">Nota</option>
+            </select>
+
+            <input type="text" id="buscaUnificada" placeholder="Buscar...">
+        </div>
+
+        <!-- PERÍODO -->
+        <div class="periodo-wrapper">
+            <input type="date" id="dataInicial">
+            <span>→</span>
+            <input type="date" id="dataFinal">
+        </div>
+
+        <button id="btnLimparFiltros">Limpar</button>
+
+    </div>
+
+    <!-- BOTÕES -->
+    <div class="botoes">
+    <button id="btnExportar" class="btn">Exportar Excel</button>
+    <button id="btnReprocessarBase" class="btn">Reprocessar Base</button>
+</div>
+
+    <table id="tabela">
+        <thead>
+    <tr>
+        <th data-col="numero">Nota</th>
+        <th data-col="data">Data</th>
+        <th data-col="fornecedor">Fornecedor</th>
+        <th data-col="cnpj">CNPJ</th>
+        <th data-col="valor">Valor</th>
+        <th>Histórico</th>
+        <th>% Ret</th>
+        <th>🔍</th>
+        <th></th>
+    </tr>
+</thead>
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<!-- MODAL -->
+<div id="modalHistorico" class="modal-historico">
+    <div class="modal-conteudo">
+        <span id="fecharModal" class="fechar-modal">X</span>
+        <div id="conteudoHistorico"></div>
+    </div>
+</div>
+
+<!-- INPUT OBRIGATÓRIO -->
+<input type="file" id="inputCSVBase" multiple style="display:none">
+
+<script type="module" src="js/conferencia/mainConferencia.js"></script>
+
+</body>
+</html>

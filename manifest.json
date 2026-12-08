@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Ferramentas Fiscais",
+  "version": "4.5.1",
+  "permissions": [
+    "tabs",
+    "downloads",
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "index.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "conferencia.html",
+        "consulta-fornecedor.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+ "content_scripts": [
+  {
+    "matches": [
+      "https://*.zeev.it/*"
+    ],
+    "js": [
+      "js/content/zeevContent.js"
+    ],
+    "all_frames": true
+  }
+]
+}

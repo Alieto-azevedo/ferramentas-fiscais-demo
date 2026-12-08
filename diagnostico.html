@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico da Base</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/diagnostico.css">
+
+    <!-- Ajuste mínimo de segurança visual -->
+    <style>
+        body.diagnostico-body {
+            margin: 0;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body class="diagnostico-body">
+
+    <!-- 🔥 ROOT DA APP (ESSENCIAL) -->
+    <div id="app">
+        <div class="card">
+            Carregando diagnóstico...
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="/js/libs/chart.umd.min.js"></script>
+
+    <!-- App -->
+    <script type="module" src="js/diagnostico.js"></script>
+
+</body>
+</html>

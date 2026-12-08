@@ -1,0 +1,166 @@
+/* ============================= */
+/* GUIA - CONTAINER              */
+/* ============================= */
+
+#guia {
+    width: 100%;
+}
+
+/* remove heranças indesejadas */
+#guia * {
+    box-sizing: border-box;
+}
+
+
+/* ============================= */
+/* WRAPPER (controle de largura) */
+/* ============================= */
+
+#guia .guia-wrapper {
+    max-width: 680px; /* 🔥 controla o “tamanho geral” */
+}
+
+
+/* ============================= */
+/* GRID DOS BOTÕES               */
+/* ============================= */
+
+#guia .guia-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+
+/* ============================= */
+/* BOTÕES (CARDS)                */
+/* ============================= */
+
+#guia .guia-card {
+    background: #1e293b;
+    border-radius: 8px;
+
+    padding: 8px;
+    cursor: pointer;
+
+    border: 1px solid transparent;
+    transition: 0.15s;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#guia .guia-card h4 {
+    margin: 0;
+    font-size: 12px;
+    color: #fff;
+}
+
+#guia .guia-card span {
+    font-size: 10px;
+    color: #cbd5f5;
+}
+
+#guia .guia-card:hover {
+    background: #334155;
+}
+
+#guia .guia-card.ativo {
+    background: #2563eb;
+    border-color: #3b82f6;
+}
+
+
+/* ============================= */
+/* CONTEÚDO                     */
+/* ============================= */
+
+#guiaConteudo {
+    margin-top: 6px;
+}
+
+
+/* ============================= */
+/* CARDS INTERNOS                */
+/* ============================= */
+
+#guiaConteudo .card {
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 6px;
+
+    margin-top: 6px;
+
+    border-left: 3px solid #2563eb;
+
+    font-size: 11px;
+}
+
+
+/* ============================= */
+/* GRID INTERNO                  */
+/* ============================= */
+
+#guiaConteudo .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+
+    margin-top: 6px;
+}
+
+
+/* ============================= */
+/* BOXES                         */
+/* ============================= */
+
+#guiaConteudo .info-box {
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 5px;
+
+    text-align: center;
+    font-size: 10px;
+}
+
+#guiaConteudo .info-box span {
+    display: block;
+    font-size: 9px;
+    color: #475569;
+}
+
+#guiaConteudo .info-box strong {
+    font-size: 11px;
+    color: #0f172a;
+}
+
+
+/* ============================= */
+/* RESPONSIVO CONTROLADO         */
+/* ============================= */
+
+@media (max-width: 520px) {
+    #guia .guia-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 340px) {
+    #guia .guia-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #guiaConteudo .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* hover suave */
+#guiaConteudo .card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#guiaConteudo .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}

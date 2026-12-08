@@ -1,0 +1,425 @@
+.layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 120px;
+    background: #1e293b;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    box-shadow: 2px 0 6px rgba(0,0,0,0.2);
+	position: relative;
+}
+
+
+.sidebar .logo {
+    width: 58px;
+    margin-bottom: 12px;
+}
+
+/* Conteúdo */
+.content {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+/* Sections */
+.content-section {
+    display: none;
+    animation: fade 0.15s ease-in-out;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* ============================= */
+/* GUIA DE LANÇAMENTO - BOTÕES   */
+/* ============================= */
+
+.guia-lancamento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* botão estilo card clicável */
+.guia-btn {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    transition: 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* título do botão */
+.guia-btn strong {
+    font-size: 12px;
+    color: #0f172a;
+}
+
+/* descrição menor */
+.guia-btn span {
+    font-size: 10px;
+    color: #64748b;
+}
+
+/* hover moderno */
+.guia-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.10);
+    border-color: #93c5fd;
+}
+
+/* clique */
+.guia-btn:active {
+    transform: scale(0.98);
+}
+
+/* botão ativo (se tiver toggle) */
+.guia-btn.ativo {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+
+/* ============================= */
+/* CARDS - GUIA DE LANÇAMENTO */
+/* ============================= */
+
+.card {
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    border-left: 4px solid #2563eb;
+    font-size: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.18);
+}
+
+.card div {
+    margin-bottom: 3px;
+}
+
+.card strong {
+    color: #0f172a;
+}
+
+.card span {
+    color: #475569;
+}
+
+
+/* INFO BOXES */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.info-box {
+    background: #e2e8f0;
+    padding: 6px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.info-box span {
+    display: block;
+    color: #475569;
+    font-size: 11px;
+}
+
+.info-box strong {
+    font-size: 14px;
+    color: #0f172a;
+}
+
+
+/* PROGRAMAS */
+.programa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px;
+    font-size: 12px;
+    background: #ffffff;
+    border-radius: 6px;
+    margin-top: 5px;
+    transition: 0.15s;
+    border: 1px solid #e2e8f0;
+}
+
+.programa:hover {
+    background: #e2e8f0;
+    cursor: pointer;
+}
+
+
+/* CHECKS */
+.checks-grid label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.checks-grid label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+
+/* INFO CHAVE */
+.info-chave {
+    margin-top: 10px;
+    font-size: 12px;
+    background: #e5e7eb;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+
+/* TOTAL */
+.total {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #94a3b8;
+    font-weight: bold;
+}
+.footer {
+    margin-top: auto;
+    font-size: 10px;
+    text-align: center;
+    color: #64748b;
+    padding: 6px;
+}
+
+/* ============================= */
+/* GUIA DE LANÇAMENTO - BOTÕES   */
+/* ============================= */
+
+.guia-lancamento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* botão estilo card clicável */
+.guia-btn {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    transition: 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* título do botão */
+.guia-btn strong {
+    font-size: 12px;
+    color: #0f172a;
+}
+
+/* descrição menor */
+.guia-btn span {
+    font-size: 10px;
+    color: #64748b;
+}
+
+/* hover moderno */
+.guia-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.10);
+    border-color: #93c5fd;
+}
+
+/* clique */
+.guia-btn:active {
+    transform: scale(0.98);
+}
+
+/* botão ativo (se tiver toggle) */
+.guia-btn.ativo {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+/* ============================= */
+/* GUIA DE LANÇAMENTO (COMPAT)   */
+/* ============================= */
+
+/* transforma qualquer grid existente */
+.botoes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* estiliza os botões já existentes */
+.botoes-grid .btn {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    transition: 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* hover */
+.botoes-grid .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.10);
+    border-color: #93c5fd;
+}
+
+/* ativo */
+.botoes-grid .btn.ativo {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+/* ============================= */
+/* AJUSTE BOTÃO ATIVO GUIA      */
+/* ============================= */
+
+.botoes-grid .btn.ativo {
+    background: #2563eb;   /* 🔵 azul padrão */
+    color: white;          /* texto branco */
+    border-color: #2563eb;
+}
+
+/* garante que textos internos não quebrem */
+.botoes-grid .btn.ativo strong,
+.botoes-grid .btn.ativo span {
+    color: white;
+}
+
+.consulta-fornecedor {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.consulta-fornecedor h4 {
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #475569;
+}
+
+/* 🔥 CARD DAS SEÇÕES */
+.conferencia-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+/* 🔥 TÍTULO */
+.conferencia-card h4 {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #cbd5f5;
+}
+
+/* 🔥 AGRUPAMENTO DE BOTÕES */
+.conferencia-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* 🔥 BOTÃO BASE (ISOLADO DA .btn GLOBAL) */
+.conferencia-actions .btn {
+    background: #1e293b;
+    color: #f8fafc !important; /* 🔥 força cor da letra */
+    border: 1px solid #334155;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 🔥 HOVER */
+.conferencia-actions .btn:hover {
+    background: #334155;
+}
+
+/* 🔥 VARIAÇÕES (cada setor com identidade leve) */
+
+/* CSV / Base */
+.btn-primario {
+    background: #2563eb !important;
+    border: none;
+}
+
+.btn-primario:hover {
+    background: #1d4ed8 !important;
+}
+
+/* Consulta */
+.btn-secundario {
+    background: #0ea5e9 !important;
+    border: none;
+}
+
+.btn-secundario:hover {
+    background: #0284c7 !important;
+}
+
+/* Canceladas */
+.btn-alerta {
+    background: #f59e0b !important;
+    border: none;
+}
+
+.btn-alerta:hover {
+    background: #d97706 !important;
+}

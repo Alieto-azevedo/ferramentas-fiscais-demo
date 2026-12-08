@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="pagina-consulta">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta por Fornecedor</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body class="pagina-consulta">
+
+    <div class="pagina">
+        <div class="consulta-container">
+
+            <h2>Consulta por Fornecedor</h2>
+
+            <div class="filtro-container">
+                <form id="formBusca">
+                    <input 
+                        type="text" 
+                        id="buscaFornecedor" 
+                        placeholder="Digite fornecedor ou CNPJ"
+                    >
+                    <button type="submit" id="btnBuscar">Buscar</button>
+                </form>
+            </div>
+<div id="consultaAutomaticaInfo" class="consulta-auto-info" style="display:none;"></div>
+<div class="kpis-container">
+
+    <div class="kpi-card">
+        <span class="kpi-titulo">Total de Notas</span>
+        <strong id="kpiTotalNotas">0</strong>
+    </div>
+
+    <div class="kpi-card">
+        <span class="kpi-titulo">Com Retenção</span>
+        <strong id="kpiComRetencao">0</strong>
+    </div>
+
+    <div class="kpi-card">
+        <span class="kpi-titulo">Sem Retenção</span>
+        <strong id="kpiSemRetencao">0</strong>
+    </div>
+
+    <div class="kpi-card">
+        <span class="kpi-titulo">Valor Total</span>
+        <strong id="kpiValorTotal">0,00</strong>
+    </div>
+
+    <div class="kpi-card">
+        <span class="kpi-titulo">Total Retido</span>
+        <strong id="kpiRetencaoTotal">0,00</strong>
+    </div>
+
+    <div class="kpi-card">
+        <span class="kpi-titulo">Ticket Médio</span>
+        <strong id="kpiTicketMedio">0,00</strong>
+    </div>
+
+</div>
+            <div class="tabela-wrapper">
+                <table id="tabelaConsulta">
+                    <thead>
+                        <tr>
+                            <th>Nota</th>
+
+                            <th id="thData" style="cursor:pointer; user-select:none;">
+                                Data ⬍
+                            </th>
+
+                            <th>Fornecedor</th>
+                            <th>CNPJ</th> 
+                            <th>Valor</th>
+                            <th>Total Ret.</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="js/consulta/consultaFornecedor.js"></script>
+
+</body>
+</html>

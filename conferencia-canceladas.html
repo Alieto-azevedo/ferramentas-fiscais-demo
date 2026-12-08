@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Conferência NFSe Canceladas</title>
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages/conferencia.css">
+<link rel="stylesheet" href="css/pages/conferencia-extras.css">
+</head>
+
+<body class="pagina-canceladas">
+
+<h2>Conferência de Notas Canceladas</h2>
+
+<div class="tabela-container">
+
+    <!-- 🔥 UPLOAD -->
+    <div class="botoes">
+        <button id="btnUploadCanceladas" class="btn">
+            Importar Relatório Canceladas
+        </button>
+    </div>
+
+    <input type="file" id="inputCSVCanceladas" accept=".xlsx, .xls, .csv" style="display:none">
+
+    <!-- 🔥 FILTRO -->
+    <select id="filtroStatus" style="margin-top:10px;">
+        <option value="TODOS">Todos</option>
+        <option value="ENCONTRADA">Somente encontradas</option>
+        <option value="NAO_ENCONTRADA">Somente não encontradas</option>
+    </select>
+
+    <!-- 🔥 RESULTADO (TABELA SERÁ RENDERIZADA AQUI) -->
+    <div id="resultadoCanceladas" style="margin-top: 10px;"></div>
+
+    <!-- 🔥 AÇÃO -->
+    <button id="btnRemoverCanceladas" class="btn" style="margin-top:10px;">
+        Remover notas canceladas da base
+    </button>
+
+</div>
+
+<script src="js/libs/xlsx.full.min.js"></script>
+<script type="module" src="js/conferenciaCanceladas/mainCanceladas.js"></script>
+
+</body>
+</html>
